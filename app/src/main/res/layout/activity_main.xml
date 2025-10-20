@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF0F6"
+    android:padding="24dp"
+    tools:context=".MainActivity">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Payroll Calculator"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#AD1457"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="48dp"/>
+
+    <!-- Hours Worked Input -->
+    <EditText
+        android:id="@+id/vHours"
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:hint="Enter hours worked"
+        android:inputType="numberDecimal"
+        android:backgroundTint="#EC407A"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="32dp"/>
+
+    <!-- Pay Rate Input -->
+    <EditText
+        android:id="@+id/vRate"
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:hint="Enter hourly rate"
+        android:inputType="numberDecimal"
+        android:backgroundTint="#EC407A"
+        app:layout_constraintTop_toBottomOf="@id/vHours"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
+
+    <!-- Tax Input -->
+    <EditText
+        android:id="@+id/vTax"
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:hint="Enter tax rate (e.g. 0.13)"
+        android:inputType="numberDecimal"
+        android:backgroundTint="#EC407A"
+        app:layout_constraintTop_toBottomOf="@id/vRate"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
+
+    <Button
+        android:id="@+id/btnCalculate"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:text="Calculate Pay"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:backgroundTint="#D81B60"
+        app:layout_constraintTop_toBottomOf="@id/vTax"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="24dp"
+        android:onClick="calculatePay" />
+
+    <!-- Result Display -->
+    <TextView
+        android:id="@+id/vResult"
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="16sp"
+        android:textColor="#4A148C"
+        android:gravity="center"
+        android:padding="8dp"
+        app:layout_constraintTop_toBottomOf="@id/btnCalculate"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="24dp" />
+
+    <!-- About Button -->
+    <Button
+        android:id="@+id/btnAbout"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:text="About"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:backgroundTint="#F06292"
+        app:layout_constraintTop_toBottomOf="@id/vResult"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="24dp"
+        android:onClick="openAbout" />
+</androidx.constraintlayout.widget.ConstraintLayout>
